@@ -1,0 +1,138 @@
+
+/* SafeHaul - responsive feature tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: -2px -3px 15px;
+  padding: 6px 3px 12px;
+  border-bottom: 1px solid #e3eaf0;
+  overflow: visible;
+  align-items: center;
+}
+
+.tabs button {
+  flex: 0 0 auto;
+  padding: 9px 11px;
+  font: 700 12px var(--body);
+  color: #718394;
+  background: #f3f7fa;
+  border: 1px solid #e1e8ee;
+  border-radius: 9px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.tabs button:hover:not(:disabled) {
+  background: #e5f2f3;
+  color: #087f8c;
+  border-color: #b7dedd;
+}
+
+.tabs button[aria-selected='true'] {
+  color: #fff;
+  background: #087f8c;
+  border-color: #087f8c;
+  box-shadow: 0 3px 8px rgba(8,127,140,.18);
+}
+
+.tabs button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.tabs button:focus-visible {
+  outline: 2px solid #087f8c;
+  outline-offset: 3px;
+}
+
+/* SafeStop search layout */
+.safe-location-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+
+.safe-location-fields .field input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dce5eb;
+  border-radius: 8px;
+  padding: 9px;
+  background: #fbfdfe;
+}
+
+.safe-search-row {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.safe-search-controls {
+  margin-left: 0;
+  justify-content: space-between;
+}
+
+.safe-search-row .primary {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .tabs button {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .safe-location-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fix SafeHaul feature navigation visibility */
+
+.results {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.results .tabs {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  overflow: visible !important;
+  padding: 8px 0 14px;
+}
+
+.results .tabs button {
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: fit-content;
+  white-space: nowrap;
+}
+
+.results .feature-content {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+@media (max-width: 600px) {
+  .results .tabs {
+    gap: 6px;
+  }
+
+  .results .tabs button {
+    font-size: 11px;
+    padding: 8px;
+  }
+}
+
